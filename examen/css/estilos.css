@@ -1,0 +1,417 @@
+/* =====================================================
+   ESTILOS - CARNAVAL DE CÁDIZ
+   Archivo: css/estilos.css
+   Paleta: negro, rojo, amarillo, blanco y azul
+   ===================================================== */
+
+
+/* ---------- VARIABLES ----------
+   :root es el elemento raíz (html). Las variables (--nombre) guardan valores
+   que se reutilizan con var(--nombre), así se cambian en un único sitio. */
+:root {
+    /* Colores */
+    --fondo: #000000;          /* NEGRO: fondo general de la página, del menú y de las cajas */
+    --texto: #ffffff;          /* BLANCO: color del texto normal */
+    --amarillo: #ffd800;       /* AMARILLO: títulos, bordes y detalles */
+    --rojo: #c40000;           /* ROJO: degradado de cabecera y footer, y efecto del menú */
+    --azul: #1f5fff;           /* AZUL: degradado de cabecera y footer, y detalles de la tabla */
+
+    /* Medidas de la estructura fija (se usan en varias reglas) */
+    --alto-cabecera: 90px;    /* alto de la cabecera fija */
+    --ancho-menu: 220px;       /* ancho del menú lateral */
+    --alto-pie: 36px;          /* alto del footer fijo */
+}
+
+
+/* ---------- REGLAS GENERALES ---------- */
+
+/* El selector * afecta a todos los elementos.
+   box-sizing: border-box hace que el padding y el borde cuenten dentro del
+   ancho y alto indicados, evitando que las cajas se desborden. */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilo base de toda la página */
+body {
+    margin: 0;                                   /* quita el margen que el navegador pone por defecto */
+    background-color: var(--fondo);              /* fondo oscuro */
+    color: var(--texto);                         /* color del texto */
+    font-family: "Trebuchet MS", Arial, sans-serif; /* tipografía (con alternativas si no existe) */
+    line-height: 1.5;                            /* separación entre líneas, mejora la lectura */
+}
+
+
+/* ---------- CABECERA FIJA ---------- */
+
+/* position: fixed saca la cabecera del flujo normal y la deja pegada
+   a la ventana, de modo que no se mueve al hacer scroll */
+#cabecera {
+    position: fixed;                             /* fija respecto a la ventana */
+    top: 0;                                      /* pegada al borde superior */
+    left: 0;                                     /* pegada al borde izquierdo */
+    width: 100%;                                 /* ocupa todo el ancho */
+    height: var(--alto-cabecera);                /* alto definido en las variables */
+    z-index: 10;                                 /* queda por encima del resto si algo se solapa */
+    /* linear-gradient crea un degradado: to right = de izquierda a derecha, de azul a rojo */
+    background: linear-gradient(to right, var(--azul), var(--rojo));
+    text-align: center;                          /* centra los textos */
+    display: flex;                               /* flexbox para centrar el contenido en vertical */
+    flex-direction: column;                      /* los elementos se apilan uno debajo de otro */
+    justify-content: center;                     /* centrado vertical */
+}
+
+/* Título principal */
+#cabecera h1 {
+    margin: 0;                                   /* quita márgenes para controlar la altura */
+    font-family: Georgia, "Times New Roman", serif; /* tipografía con serifa, más festiva */
+    font-size: 1.8rem;                           /* tamaño del título (reducido) */
+    line-height: 1.2;                            /* interlineado ajustado para ocupar menos alto */
+    color: var(--amarillo);                      /* título en amarillo */
+    letter-spacing: 2px;                         /* separa un poco las letras */
+}
+
+/* Párrafos de la cabecera (autor y lema) */
+#cabecera p {
+    margin: 0;                                   /* sin márgenes */
+    font-size: 0.9rem;                           /* letra algo más pequeña */
+    line-height: 1.4;                            /* interlineado ajustado */
+}
+
+/* Nombre del autor, debajo del título */
+#autor {
+    color: var(--texto);                         /* en blanco, como el resto de textos */
+    font-weight: bold;                           /* en negrita */
+}
+
+
+/* ---------- ESTRUCTURA GENERAL ---------- */
+
+/* Como la cabecera, el menú y el footer están fijos, no ocupan espacio en el flujo.
+   Con padding dejamos huecos para que el contenido no quede tapado por ellos */
+#contenedor-general {
+    padding-top: var(--alto-cabecera);           /* hueco para la cabecera fija */
+    padding-left: var(--ancho-menu);             /* hueco para el menú lateral fijo */
+    padding-bottom: var(--alto-pie);             /* hueco para el footer fijo */
+}
+
+
+/* ---------- MENÚ LATERAL ---------- */
+
+/* Menú fijo a la izquierda, entre la cabecera y el footer */
+#menu-lateral {
+    position: fixed;                             /* fijo respecto a la ventana */
+    top: var(--alto-cabecera);                   /* empieza justo debajo de la cabecera */
+    left: 0;                                     /* pegado al borde izquierdo */
+    bottom: var(--alto-pie);                     /* termina justo encima del footer */
+    width: var(--ancho-menu);                    /* ancho del menú */
+    padding: 20px 15px;                          /* espacio interior */
+    background-color: var(--fondo);              /* fondo negro */
+    overflow-y: auto;                            /* si hay muchos enlaces, aparece scroll */
+}
+
+/* Lista de enlaces del menú */
+#menu-lateral ul {
+    list-style: none;                            /* quita las viñetas */
+    margin: 0;                                   /* sin margen exterior */
+    padding: 0;                                  /* sin sangría por defecto */
+}
+
+/* Separación entre los elementos de la lista */
+#menu-lateral li {
+    margin-bottom: 12px;                         /* espacio entre enlaces */
+}
+
+/* Cada enlace del menú */
+#menu-lateral a {
+    display: block;                              /* el enlace ocupa todo el ancho, más fácil de pulsar */
+    padding: 10px 12px;                          /* espacio interior del enlace */
+    color: var(--amarillo);                      /* texto en amarillo */
+    text-decoration: none;                       /* quita el subrayado */
+    border: 1px solid var(--amarillo);           /* borde fino en amarillo */
+    border-radius: 6px;                          /* esquinas redondeadas */
+}
+
+/* Efecto al pasar el ratón por encima de un enlace */
+#menu-lateral a:hover {
+    background-color: var(--rojo);               /* cambia el fondo a rojo */
+    border-color: var(--rojo);                   /* el borde también */
+    color: #ffffff;                              /* el texto pasa a blanco */
+}
+
+
+/* ---------- CONTENIDO PRINCIPAL: TRES CAJAS EN HORIZONTAL ---------- */
+
+/* display: flex coloca los hijos (las tres cajas) en una fila.
+   Por defecto flex-direction es row, es decir, una al lado de otra */
+#contenido-principal {
+    display: flex;                               /* activa flexbox: cajas en horizontal */
+    gap: 20px;                                   /* separación entre cajas */
+    padding: 20px;                               /* espacio entre las cajas y los bordes de la zona central */
+}
+
+/* Estilo común de las tres cajas */
+#contenedor1,
+#contenedor2,
+#contenedor3 {
+    flex: 1;                                     /* las tres cajas reparten el ancho a partes iguales */
+    min-width: 0;                                /* permite que la caja se encoja y no se salga del espacio */
+    display: flex;                               /* cada caja es flex también... */
+    flex-direction: column;                      /* ...en columna, para poder dejar el pie abajo */
+    padding: 10px;                               /* espacio interior (reducido para que la caja sea más pequeña) */
+    font-size: 0.9rem;                           /* letra algo más pequeña dentro de las cajas */
+    line-height: 1.4;                            /* interlineado más compacto */
+    background-color: var(--fondo);              /* fondo negro, igual que la página */
+    border: 1px solid var(--texto);           /* borde fino y discreto en blanco */
+    border-radius: 6px;                          /* esquinas ligeramente redondeadas */
+}
+
+/* Títulos de cada caja */
+#contenido-principal h2 {
+    margin-top: 0;                               /* quita el margen superior para que no se separe del borde */
+    color: var(--amarillo);                      /* títulos en amarillo */
+    font-family: Georgia, "Times New Roman", serif; /* misma tipografía que el título principal */
+    font-size: 1.1rem;                           /* tamaño del título de la caja (reducido) */
+    margin-bottom: 8px;                          /* menos separación bajo el título */
+}
+
+
+/* Párrafos de las cajas: margen inferior pequeño para que el texto ocupe menos espacio */
+#contenido-principal p {
+    margin: 0 0 8px 0;                           /* sin margen arriba, 8px abajo */
+}
+
+
+/* ---------- PIE DE CADA CAJA ---------- */
+
+/* Pie de cada caja: cuadro blanco con el texto en negro */
+.pie-caja {
+    margin-top: auto;                            /* empuja el pie hacia abajo del todo dentro de la caja */
+    padding: 6px 8px;                            /* espacio interior del cuadro blanco */
+    min-height: 30px;                            /* altura mínima, deja el espacio preparado */
+    display: flex;                               /* flexbox para centrar el texto dentro del cuadro */
+    align-items: center;                         /* centrado vertical del texto */
+    justify-content: center;                     /* centrado horizontal del texto */
+    text-align: center;                          /* si el texto ocupa varias líneas, quedan centradas */
+    font-size: 0.85rem;                          /* texto más pequeño */
+    background-color: var(--texto);              /* cuadro de fondo blanco */
+    color: var(--fondo);                         /* texto en negro para que se lea sobre el blanco */
+    border-radius: 4px;                          /* esquinas ligeramente redondeadas */
+}
+
+
+/* ---------- IMAGEN Y TABLA (ajustes mínimos) ---------- */
+
+/* El figure trae márgenes por defecto del navegador; los quitamos */
+#contenedor2 figure {
+    margin: 0;
+}
+
+/* La imagen nunca será más ancha que su caja */
+#contenedor2 img {
+    max-width: 100%;                             /* se adapta al ancho de la caja */
+    height: auto;                                /* mantiene la proporción de la imagen */
+    display: block;                              /* evita un pequeño hueco debajo de la imagen */
+    width: 100%;                                 /* la imagen ocupa todo el ancho de la caja */
+    max-height: 260px;                           /* altura máxima, para que la caja no sea demasiado grande */
+    object-fit: cover;                           /* recorta la imagen para llenar el espacio sin deformarla */
+}
+
+/* Pie de foto */
+#contenedor2 figcaption {
+    margin-top: 8px;                             /* separa el texto de la imagen */
+    font-size: 0.85rem;                          /* tamaño pequeño */
+    color: var(--texto);                         /* texto en blanco */
+}
+
+/* Tabla ajustada al ancho de la caja */
+#contenedor3 table {
+    width: 100%;                                 /* ocupa todo el ancho de la caja */
+    border-collapse: collapse;                   /* une los bordes de las celdas */
+    font-size: 0.8rem;                           /* letra pequeña para que quepan las 5 columnas */
+}
+
+/* Bordes de las celdas para que se vea la cuadrícula */
+#contenedor3 th,
+#contenedor3 td {
+    border: 1px solid var(--azul);               /* borde fino azul */
+    padding: 6px 4px;                            /* espacio interior de las celdas */
+    text-align: center;                          /* texto centrado */
+}
+
+
+/* Celdas <th> (incluida la primera columna): texto amarillo y en negrita para destacarlas */
+#contenedor3 th {
+    color: var(--amarillo);                      /* texto en amarillo */
+    font-weight: bold;                           /* en negrita */
+}
+
+/* Fila de los días (primera fila de la tabla): fondo azul con texto blanco.
+   tr:first-child selecciona solo la primera fila */
+#contenedor3 tr:first-child th {
+    background-color: var(--azul);               /* días de la semana sobre fondo azul */
+    color: var(--texto);                         /* texto en blanco */
+}
+
+
+/* ---------- FOOTER FIJO CON DEGRADADO ---------- */
+
+/* Footer pegado al borde inferior de la ventana */
+#pie {
+    position: fixed;                             /* fijo respecto a la ventana */
+    bottom: 0;                                   /* pegado al borde inferior */
+    left: 0;                                     /* pegado al borde izquierdo */
+    width: 100%;                                 /* ocupa todo el ancho */
+    height: var(--alto-pie);                     /* alto definido en las variables */
+    z-index: 10;                                 /* por encima del contenido */
+    display: flex;                               /* flexbox para centrar el texto */
+    align-items: center;                         /* centrado vertical */
+    justify-content: center;                     /* centrado horizontal */
+    /* linear-gradient crea un degradado: to right = de izquierda a derecha,
+       pasando de azul a rojo */
+    background: linear-gradient(to right, var(--azul), var(--rojo));
+}
+
+/* Texto del footer */
+#pie p {
+    margin: 0;                                   /* sin márgenes */
+    line-height: 1.3;                            /* interlineado ajustado para el footer más bajo */
+    font-size: 0.9rem;                           /* tamaño del texto */
+    color: #ffffff;                              /* blanco, buen contraste sobre el degradado */
+}
+
+
+/* =====================================================
+   ADAPTACIÓN A MÓVILES Y TABLETS (MEDIA QUERIES)
+   Estas reglas van al FINAL del archivo a propósito: como las reglas posteriores
+   ganan a las anteriores cuando tienen la misma especificidad, sobrescriben solo
+   lo necesario. Las reglas de ordenador de arriba no se han modificado y
+   siguen aplicándose a pantallas grandes.
+   ===================================================== */
+
+
+/* ---------- PANTALLAS MEDIANAS Y PEQUEÑAS (hasta 768px) ----------
+   @media (max-width: 768px) significa: "aplica estas reglas solo cuando la
+   ventana mida 768px de ancho o menos" (tablets en vertical y móviles) */
+@media (max-width: 768px) {
+
+    /* CABECERA: letra algo más pequeña para que el título quepa */
+    #cabecera {
+        padding: 0 10px;                         /* evita que el texto toque los bordes de la pantalla */
+    }
+
+    #cabecera h1 {
+        font-size: 1.8rem;                       /* título más pequeño que en ordenador (2.2rem) */
+        letter-spacing: 1px;                     /* menos separación entre letras para ahorrar ancho */
+    }
+
+    #cabecera p {
+        font-size: 0.9rem;                       /* el lema y el autor se reducen un poco */
+    }
+
+    /* ZONA CENTRAL: ya no hay menú lateral fijo, así que quitamos su hueco */
+    #contenedor-general {
+        padding-left: 0;                         /* el menú ya no está a la izquierda, no hace falta reservar espacio */
+    }
+
+    /* MENÚ: pasa de columna lateral fija a una barra horizontal bajo la cabecera */
+    #menu-lateral {
+        position: static;                        /* vuelve al flujo normal: ya no está fijo a la izquierda */
+        width: auto;                             /* ocupa todo el ancho disponible */
+        padding: 12px;                           /* espacio interior del menú */
+    }
+
+    /* Los enlaces se colocan en una cuadrícula de 4 columnas */
+    #menu-lateral ul {
+        display: grid;                           /* activa la cuadrícula (grid) */
+        grid-template-columns: repeat(4, 1fr);   /* 4 columnas del mismo ancho, una por enlace */
+        gap: 10px;                               /* separación entre enlaces */
+    }
+
+    #menu-lateral li {
+        margin-bottom: 0;                        /* el espacio entre enlaces ya lo da el gap */
+    }
+
+    #menu-lateral a {
+        padding: 8px 6px;                        /* enlaces más compactos */
+        font-size: 0.85rem;                      /* letra más pequeña para que quepan los textos */
+        text-align: center;                      /* texto centrado dentro de cada botón */
+    }
+
+    /* CAJAS CENTRALES: una debajo de otra en una sola columna */
+    #contenido-principal {
+        flex-direction: column;                  /* cambia la fila por una columna: las cajas se apilan */
+        gap: 15px;                               /* separación vertical entre cajas, algo menor */
+        padding: 12px;                           /* menos espacio exterior para aprovechar la pantalla */
+    }
+
+    #contenedor1,
+    #contenedor2,
+    #contenedor3 {
+        flex: none;                              /* cada caja toma la altura que necesita su contenido */
+        width: 100%;                             /* cada caja ocupa todo el ancho disponible */
+    }
+
+    #contenido-principal h2 {
+        font-size: 1.1rem;                       /* títulos de las cajas, mismo tamaño que en ordenador */
+    }
+
+    /* TABLA: letra más pequeña para que las 5 columnas quepan sin cortarse */
+    #contenedor3 table {
+        font-size: 0.7rem;                       /* reduce el tamaño del texto de la tabla */
+    }
+
+    #contenedor3 th,
+    #contenedor3 td {
+        padding: 5px 2px;                        /* celdas más compactas */
+        overflow-wrap: anywhere;                 /* si una palabra no cabe, se parte en vez de salirse de la celda */
+    }
+
+    /* FOOTER: padding y letra más pequeña para que el texto no se corte */
+    #pie {
+        padding: 0 10px;                         /* evita que el texto toque los bordes */
+        text-align: center;                      /* si el texto ocupa dos líneas, quedan centradas */
+    }
+
+    #pie p {
+        font-size: 0.8rem;                       /* texto del footer más pequeño */
+    }
+}
+
+
+/* ---------- MÓVILES PEQUEÑOS (hasta 480px) ----------
+   Ajustes extra para pantallas muy estrechas. Se aplican además de los de 768px */
+@media (max-width: 480px) {
+
+    #cabecera h1 {
+        font-size: 1.4rem;                       /* título aún más pequeño para que no se parta en dos líneas */
+        letter-spacing: 0;                       /* sin separación extra entre letras */
+    }
+
+    #cabecera p {
+        font-size: 0.8rem;                       /* lema y autor más pequeños */
+    }
+
+    /* El menú pasa a 2 columnas para que los textos largos no se corten */
+    #menu-lateral ul {
+        grid-template-columns: repeat(2, 1fr);   /* 2 columnas: dos enlaces por fila */
+    }
+
+    #contenido-principal {
+        padding: 10px;                           /* aprovecha al máximo el ancho de la pantalla */
+    }
+
+    #contenedor1,
+    #contenedor2,
+    #contenedor3 {
+        padding: 10px;                           /* menos espacio interior para dar más sitio al contenido */
+    }
+
+    #contenedor3 table {
+        font-size: 0.65rem;                      /* tabla aún más compacta para que quepan las 5 columnas */
+    }
+
+    #pie p {
+        font-size: 0.75rem;                      /* footer con letra mínima legible */
+    }
+}

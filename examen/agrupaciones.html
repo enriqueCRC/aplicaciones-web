@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Declara que el documento usa HTML5 -->
+<html lang="es">
+<!-- lang="es": indica que el contenido está en español -->
+
+<head>
+    <!-- HEAD: información sobre la página que no se muestra en pantalla -->
+
+    <!-- Codificación de caracteres: permite tildes, ñ y símbolos -->
+    <meta charset="UTF-8">
+
+    <!-- Hace que la página se adapte correctamente a pantallas de móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Descripción breve de la página (la usan los buscadores) -->
+    <meta name="description" content="Las agrupaciones del Carnaval de Cádiz: chirigotas, comparsas, coros y cuartetos.">
+
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Agrupaciones | Carnaval de Cádiz</title>
+
+    <!-- Se usa la MISMA hoja de estilos que index.html para mantener colores y diseño.
+         La ruta es relativa: agrupaciones.html debe estar en la misma carpeta que index.html -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <!-- BODY: todo el contenido visible de la página -->
+
+    <!-- ========== CABECERA ========== -->
+    <!-- HEADER: parte superior fija de la página (título, autor y lema) -->
+    <header id="cabecera">
+        <h1>Carnaval de Cádiz</h1>
+        <!-- Nombre del autor, igual que en la página principal -->
+        <p id="autor">Enrique Clavero</p>
+        <p>Las agrupaciones: chirigotas, comparsas, coros y cuartetos</p>
+    </header>
+
+    <!-- ========== ZONA CENTRAL ========== -->
+    <!-- Contenedor general que agrupa el menú lateral y el contenido principal -->
+    <div id="contenedor-general">
+
+        <!-- ===== MENÚ LATERAL ===== -->
+        <!-- NAV: menú de navegación (lateral en ordenador, horizontal en móvil) -->
+        <nav id="menu-lateral">
+            <ul>
+                <!-- ENLACE PARA VOLVER A LA PÁGINA PRINCIPAL: es el primer enlace del menú, arriba del todo.
+                     href="index.html" porque ambos archivos están en la misma carpeta -->
+                <li><a href="index.html">&larr; Volver al inicio</a></li>
+
+                <!-- Enlaces internos: llevan a cada apartado de esta página mediante su id -->
+                <li><a href="#chirigotas">Chirigotas</a></li>
+                <li><a href="#comparsas">Comparsas</a></li>
+                <li><a href="#coros">Coros</a></li>
+                <li><a href="#cuartetos">Cuartetos</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== CONTENIDO PRINCIPAL ===== -->
+        <!-- MAIN: contenido principal de la página.
+             Los cuatro apartados se reparten en dos cajas (contenedor1 y contenedor2),
+             que son las que ya tienen estilo en estilos.css -->
+        <main id="contenido-principal">
+
+            <!-- CAJA 1: apartados de chirigotas y comparsas -->
+            <section id="contenedor1">
+
+                <!-- APARTADO 1: Chirigotas. ARTICLE agrupa un bloque de contenido independiente -->
+                <article id="chirigotas">
+                    <h2>Chirigotas</h2>
+                    <p>Son las agrupaciones más humorísticas del Carnaval. Con un disfraz colectivo muy original, cantan letras llenas de ingenio y sátira sobre la actualidad, con pasodobles, cuplés y estribillos pegadizos que el público corea.</p>
+                </article>
+
+                <!-- APARTADO 2: Comparsas -->
+                <article id="comparsas">
+                    <h2>Comparsas</h2>
+                    <p>Tienen un tono más serio y poético que las chirigotas. Sus letras son cuidadas y combinan la crítica social con momentos de gran lirismo, acompañadas de guitarras, bandurrias y laúdes, y un elaborado disfraz colectivo.</p>
+                </article>
+
+                <!-- PIE DE LA CAJA 1: indica qué contiene la caja -->
+                <footer class="pie-caja">Chirigotas y comparsas</footer>
+            </section>
+
+            <!-- CAJA 2: apartados de coros y cuartetos -->
+            <section id="contenedor2">
+
+                <!-- APARTADO 3: Coros -->
+                <article id="coros">
+                    <h2>Coros</h2>
+                    <p>Son las agrupaciones más numerosas. Recorren las calles de Cádiz subidos en carrozas y cantan con acompañamiento de guitarras, bandurrias y laúdes, con un repertorio de tangos, pasodobles y popurrís.</p>
+                </article>
+
+                <!-- APARTADO 4: Cuartetos -->
+                <article id="cuartetos">
+                    <h2>Cuartetos</h2>
+                    <p>Formados por cuatro componentes, destacan por su humor rápido e improvisado. Con muy pocos recursos y un acompañamiento sencillo, buscan arrancar la carcajada del público con sus ocurrencias.</p>
+                </article>
+
+                <!-- PIE DE LA CAJA 2: indica qué contiene la caja -->
+                <footer class="pie-caja">Coros y cuartetos</footer>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <!-- FOOTER: parte inferior fija de la página -->
+    <footer id="pie">
+        <p>Página realizada para el examen de HTML5 y CSS3 &mdash; Carnaval de Cádiz</p>
+    </footer>
+
+</body>
+</html>
